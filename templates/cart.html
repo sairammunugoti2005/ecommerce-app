@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Cart</title>
+
+    <link rel="stylesheet"
+          href="/static/style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Shopping Cart</h1>
+
+        {% set total = namespace(value=0) %}
+
+        {% for item in cart_items %}
+
+        <div class="product">
+
+            <h2>{{ item[1] }}</h2>
+
+            <p>₹ {{ item[2] }}</p>
+
+            <a href="/remove/{{ item[0] }}">
+
+                <button>
+
+                    Remove
+
+                </button>
+
+            </a>
+
+            {% set total.value = total.value + item[2]|int %}
+
+        </div>
+
+        {% endfor %}
+
+        <h2>Total Price</h2>
+
+        <h3>₹ {{ total.value }}</h3>
+
+        <a href="/checkout">
+
+            <button>
+
+                Checkout
+
+            </button>
+
+        </a>
+
+    </div>
+
+</body>
+
+</html>

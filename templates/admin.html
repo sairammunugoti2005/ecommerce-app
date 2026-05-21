@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Admin</title>
+
+    <link rel="stylesheet"
+          href="/static/style.css">
+
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>Add Product</h1>
+
+        <form action="/add_product"
+              method="POST">
+
+            <input type="text"
+                   name="name"
+                   placeholder="Product Name"
+                   required>
+
+            <input type="text"
+                   name="price"
+                   placeholder="Price"
+                   required>
+
+            <button type="submit">
+
+                Add Product
+
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

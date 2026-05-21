@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Store</title>
+
+    <link rel="stylesheet"
+          href="/static/style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Product Store</h1>
+
+        <a href="/admin">
+            Admin Panel
+        </a>
+
+        <a href="/cart">
+            Cart
+        </a>
+
+        <br><br>
+
+        <form action="/home" method="GET">
+
+            <input type="text"
+                   name="search"
+                   placeholder="Search Product">
+
+            <button type="submit">
+
+                Search
+
+            </button>
+
+        </form>
+
+        {% for product in products %}
+
+        <div class="product">
+
+            <h2>{{ product[1] }}</h2>
+
+            <p>₹ {{ product[2] }}</p>
+
+            <a href="/add_to_cart/{{ product[0] }}">
+
+                <button>
+
+                    Add to Cart
+
+                </button>
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+
+</html>
